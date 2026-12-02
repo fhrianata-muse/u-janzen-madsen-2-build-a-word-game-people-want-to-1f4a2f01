@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TURNCOAT — every word hides its twin</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="hud" aria-label="game status">
+    <span id="hud-round">Round 1/10</span>
+    <span id="hud-score">Score 0</span>
+    <span id="hud-streak">Streak 0</span>
+    <span id="hud-left">Guesses left 6</span>
+  </header>
+
+  <main id="play">
+    <div id="twin-banner" hidden>★ TWIN TIME — its reverse is a real word too!</div>
+    <p id="clue-label">WORD — find this word</p>
+    <p id="clue-text">Guess the word — the clue is your only hint.</p>
+    <p id="found-strip" hidden></p>
+    <div id="grid" role="grid" aria-label="guesses"></div>
+    <p id="message" role="status" aria-live="polite"></p>
+    <button id="next-btn" type="button" hidden>Next round →</button>
+    <div id="keyboard" aria-label="on-screen keyboard"></div>
+    <p id="legend"><span class="swatch hit"></span> GREEN right spot &nbsp; <span class="swatch present"></span> AMBER in word &nbsp; <span class="swatch miss"></span> GREY not in word</p>
+  </main>
+</div>
+
+<section id="start-screen" class="screen" aria-label="how to play">
+  <div class="panel">
+    <h1>TURNCOAT</h1>
+    <p class="tagline">Every word hides its twin — spelled backwards.</p>
+    <div class="example" aria-label="example: LIVE becomes EVIL backwards">
+      <span class="tile hit">L</span><span class="tile hit">I</span><span class="tile hit">V</span><span class="tile hit">E</span>
+      <span class="arrow">→</span>
+      <span class="tile twin">E</span><span class="tile twin">V</span><span class="tile twin">I</span><span class="tile twin">L</span>
+    </div>
+    <p class="example-note">LIVE read backwards is EVIL — and both are real words.</p>
+    <ol class="howto">
+      <li>Guess the 4-letter word from its clue. You get 6 tries.</li>
+      <li>Green means the right letter in the right spot, amber means in the word but misplaced, grey means not in the word.</li>
+      <li>Found it? Now find its TWIN in 3 bonus tries — the same letters backwards. Complete both to grow your streak.</li>
+    </ol>
+    <p class="fine">Type any 4 letters — the colours tell you the truth. 10 rounds · 38 twin pairs · keyboard or tap.</p>
+    <button id="start-btn" type="button">START</button>
+    <p id="best-line" class="fine"></p>
+  </div>
+</section>
+
+<section id="end-screen" class="screen" hidden aria-label="results">
+  <div class="panel">
+    <h2>You finished!</h2>
+    <p class="final-score"><span id="final-score">0</span><span class="final-label"> points</span></p>
+    <p id="final-pairs">0 / 10 pairs complete</p>
+    <p id="final-words">0 / 20 words found</p>
+    <p id="final-streak">Best streak 0</p>
+    <button id="play-again-btn" type="button">PLAY AGAIN</button>
+  </div>
+</section>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

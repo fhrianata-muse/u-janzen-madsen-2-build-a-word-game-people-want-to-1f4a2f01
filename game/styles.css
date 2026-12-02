@@ -1,0 +1,202 @@
+/* TURNCOAT — paper, ink and three feedback colours. System fonts only; nothing
+   is fetched from the network, so the game plays fully offline. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #f7f2e7;
+  color: #1f2430;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+#app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 8px 12px 8px;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 6px 2px;
+  border-bottom: 3px solid #1f2430;
+}
+
+#twin-banner {
+  margin-top: 8px;
+  background: #5b4a8a;
+  color: #fff;
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+#clue-label {
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin: 8px 0 0;
+  color: #5b4a8a;
+}
+
+#clue-text {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 2px 0 4px;
+  min-height: 30px;
+}
+
+#found-strip {
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 0 0 6px;
+  color: #2e7d32;
+}
+
+#grid { margin: 4px auto 4px; width: max-content; }
+.grid-row { display: flex; gap: 6px; margin-bottom: 6px; }
+
+.tile {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 26px;
+  font-weight: bold;
+  background: #fff;
+  border: 2px solid #9aa0a6;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+.tile.typing { border-color: #1f2430; }
+.tile.hit { background: #2e7d32; border-color: #2e7d32; color: #fff; }
+.tile.present { background: #d9930d; border-color: #d9930d; color: #fff; }
+.tile.miss { background: #9aa0a6; border-color: #9aa0a6; color: #fff; }
+.tile.twin { background: #5b4a8a; border-color: #5b4a8a; color: #fff; }
+
+#message {
+  min-height: 26px;
+  margin: 2px 0 4px;
+  font-size: 19px;
+  text-align: center;
+}
+
+#next-btn[hidden], #twin-banner[hidden], #found-strip[hidden] { display: none; }
+
+#next-btn {
+  display: block;
+  margin: 0 auto 8px;
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  background: #1f2430;
+  color: #f7f2e7;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 22px;
+  cursor: pointer;
+}
+
+#keyboard { margin-top: 2px; }
+.kb-row {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+.kb-key {
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 18px;
+  font-weight: bold;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 6px;
+  border: 2px solid #9aa0a6;
+  border-radius: 6px;
+  background: #fff;
+  color: #1f2430;
+  cursor: pointer;
+}
+.kb-key.kb-wide { min-width: 76px; font-size: 16px; }
+.kb-key.hit { background: #2e7d32; border-color: #2e7d32; color: #fff; }
+.kb-key.present { background: #d9930d; border-color: #d9930d; color: #fff; }
+.kb-key.miss { background: #9aa0a6; border-color: #9aa0a6; color: #fff; }
+
+#legend {
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 18px;
+  text-align: center;
+  margin: 6px 0 0;
+}
+.swatch {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  vertical-align: -2px;
+}
+.swatch.hit { background: #2e7d32; }
+.swatch.present { background: #d9930d; }
+.swatch.miss { background: #9aa0a6; }
+
+/* Full-screen panels for the title and results screens. */
+.screen {
+  position: fixed;
+  inset: 0;
+  background: #f7f2e7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10;
+}
+.screen[hidden] { display: none; }
+.panel { max-width: 620px; width: 100%; text-align: center; }
+.panel h1 { font-size: 52px; margin: 0 0 4px; letter-spacing: 4px; }
+.panel h2 { font-size: 44px; margin: 0 0 8px; }
+.tagline { font-size: 24px; font-weight: bold; margin: 0 0 14px; }
+.example { display: flex; gap: 6px; justify-content: center; align-items: center; }
+.example .arrow { font-size: 28px; font-weight: bold; margin: 0 4px; }
+.example-note { font-size: 20px; margin: 8px 0 12px; }
+.howto { text-align: left; font-size: 20px; margin: 0 auto 12px; max-width: 560px; }
+.howto li { margin-bottom: 6px; }
+.fine { font-size: 18px; margin: 6px 0; }
+#start-btn, #play-again-btn {
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 24px;
+  font-weight: bold;
+  background: #2e7d32;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 44px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.final-score { font-size: 22px; margin: 4px 0; }
+.final-score #final-score { font-size: 56px; font-weight: bold; }
+#final-pairs, #final-words, #final-streak { font-size: 22px; margin: 4px 0; }
+
+@media (max-width: 480px) {
+  .panel h1 { font-size: 44px; }
+  .tagline { font-size: 21px; }
+  .howto { font-size: 18px; }
+  #clue-text { font-size: 21px; }
+  .kb-key { min-width: 32px; height: 44px; font-size: 16px; }
+  .kb-key.kb-wide { min-width: 62px; font-size: 14px; }
+}
